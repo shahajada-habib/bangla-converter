@@ -26,6 +26,8 @@
     wrongType: 'শুধু .docx বা .txt ফাইল দিন (.doc হলে Word থেকে .docx করে নিন)',
     downloaded: 'কনভার্ট করা ফাইল ডাউনলোড হয়েছে',
     badFile: 'ফাইলটা কনভার্ট করা যায়নি। এটা সঠিক .docx বা .txt কি না দেখুন।',
+    stacked: '⇅ উপরে-নিচে',
+    sideBySide: '⇆ পাশাপাশি',
   }, JSON.parse(app.dataset.text || '{}'));
   const locale = document.documentElement.lang === 'en' ? 'en-US' : 'bn-BD';
   const uni = $('uni');
@@ -151,6 +153,24 @@
     });
   };
   if (!probe()) say(T.noFont, true);
+
+  // ---------- layout: side by side or one above the other ----------
+  if ($('layout')) {
+    const panes = app.querySelector('.bfc-panes');
+    const btn = $('layout');
+    const setLayout = (l) => {
+      const stacked = l === 'stacked';
+      panes.classList.toggle('stacked', stacked);
+      btn.textContent = stacked ? T.sideBySide : T.stacked;
+      btn.setAttribute('aria-pressed', String(stacked));
+    };
+    setLayout(store.get('bfc-layout') || 'side');
+    btn.addEventListener('click', () => {
+      const next = panes.classList.contains('stacked') ? 'side' : 'stacked';
+      setLayout(next);
+      store.set('bfc-layout', next);
+    });
+  }
 
   // ---------- theme ----------
   // Only the standalone page has the button; inside a site the site decides the colours.

@@ -6,6 +6,10 @@
 .bfc p { margin: 4px 0 12px; color: var(--muted); }
 .bfc-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 860px) { .bfc-panes { grid-template-columns: 1fr; } }
+.bfc-panes.stacked { grid-template-columns: 1fr; }
+.bfc-panes.stacked textarea { height: 32vh; min-height: 200px; }
+.bfc .head-tools { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+@media (max-width: 860px) { .bfc #bfc-layout { display: none; } }
 .bfc .pane, .bfc .files { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
 .bfc .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .bfc .bar > label { font-weight: 700; }
