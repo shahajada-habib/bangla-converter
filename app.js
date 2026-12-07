@@ -78,10 +78,24 @@
     } else sync('uni');
   });
   bij.addEventListener('input', () => {
-    if (/[ঀ-৿]/.test(bij.value)) {
-      uni.value = bij.value;
+    const v = bij.value;
+    const bn = (v.match(/[ঀ-৿]/g) || []).length;
+    const latin = (v.match(/[A-Za-z]/g) || []).length;
+    if (bn && (latin === 0 || bn > latin * 3)) {
+      // Unicode text pasted into the Bijoy box: move it where it belongs.
+      uni.value = v;
       sync('uni');
       say(T.foundUnicode);
+    } else if (bn) {
+      // Bijoy keyboard that sends some keys (often a kar) as Unicode:
+      // turn the stray Unicode letters into Bijoy codes in place, keep the caret.
+      const pos = bij.selectionStart;
+      const atEnd = pos === v.length;
+      const fixed = toBijoy(toUnicode(v));
+      bij.value = fixed;
+      const np = atEnd ? fixed.length : Math.max(0, Math.min(fixed.length, pos + fixed.length - v.length));
+      bij.setSelectionRange(np, np);
+      sync('bij');
     } else sync('bij');
   });
 
