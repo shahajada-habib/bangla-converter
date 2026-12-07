@@ -1,0 +1,8 @@
+/* The standalone page around the converter. A site page uses only style.css. */
+:root { --page:#f4f6f8; color-scheme: light; }
+:root[data-theme="dark"] { --page:#10151b; color-scheme: dark; }
+:root[data-theme="dark"] .bfc { --bg:#10151b; --card:#182029; --text:#e7edf3; --muted:#9bacbc; --line:#2d3947; --accent:#2fae83; --danger:#ff8a80; }
+body { margin: 0 auto; max-width: 1280px; padding: 16px; background: var(--page); }
+body { font-family: Kalpurush, SolaimanLipi, "Nirmala UI", system-ui, sans-serif; }
+.bfc { --bg: var(--page); }
+:root[data-theme="dark"] .bfc { --bg:#10151b; }

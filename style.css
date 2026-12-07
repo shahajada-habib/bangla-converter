@@ -1,0 +1,33 @@
+.bfc { --bg:#f4f6f8; --card:#fff; --text:#16202a; --muted:#5b6b7a; --line:#d5dde5; --accent:#0b6e4f; --danger:#b3261e; color: var(--text); font-size: 16px; line-height: 1.5; text-align: left; }
+.bfc *, .bfc *::before, .bfc *::after { box-sizing: border-box; }
+.bfc header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.bfc h1 { margin: 0; font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+.bfc h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.bfc p { margin: 4px 0 12px; color: var(--muted); }
+.bfc-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 860px) { .bfc-panes { grid-template-columns: 1fr; } }
+.bfc .pane, .bfc .files { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; min-width: 0; }
+.bfc .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.bfc .bar > label { font-weight: 700; }
+.bfc small { color: var(--muted); font-weight: 400; }
+.bfc .tools, .bfc .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bfc button, .bfc select, .bfc .filebtn { font: inherit; font-size: .9rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.bfc button:hover, .bfc .filebtn:hover { border-color: var(--accent); }
+.bfc button.primary, .bfc .filebtn { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bfc button.danger { color: var(--danger); }
+.bfc button.on { background: var(--danger); color: #fff; }
+.bfc .check { font-size: .85rem; color: var(--muted); }
+.bfc textarea { display: block; width: 100%; height: 48vh; min-height: 260px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: 18px/1.7 Kalpurush, SolaimanLipi, "Nirmala UI", sans-serif; }
+.bfc #bfc-bij { font-family: SutonnyMJ, monospace; font-size: 21px; }
+.bfc #bfc-bij.raw { font-family: Consolas, monospace; font-size: 16px; }
+.bfc textarea::placeholder { font-family: Kalpurush, "Nirmala UI", sans-serif; font-size: 16px; }
+.bfc textarea:focus-visible, .bfc button:focus-visible, .bfc select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bfc .stats { font-size: .82rem; color: var(--muted); padding-top: 4px; }
+.bfc .actions { display: flex; gap: 8px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+.bfc #bfc-status { color: var(--accent); }
+.bfc #bfc-status.error { color: var(--danger); }
+.bfc .files.over { border: 2px dashed var(--accent); }
+.bfc .filebtn { position: relative; }
+.bfc .filebtn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bfc .filebtn:focus-within { outline: 2px solid var(--text); }
+.bfc [hidden] { display: none !important; }

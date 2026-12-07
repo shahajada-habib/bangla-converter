@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাংলা ফন্ট কনভার্টার — বিজয় ⇄ ইউনিকোড</title>
+<meta name="description" content="বিজয় থেকে ইউনিকোড ও ইউনিকোড থেকে বিজয় কনভার্টার। লাইভ কনভার্ট, Word ফাইল, ভয়েস টাইপিং।">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bfc">
+<header>
+  <div>
+    <h1>বাংলা ফন্ট কনভার্টার</h1>
+    <p>যেকোনো বক্সে লিখুন বা পেস্ট করুন — অন্য বক্সে সাথে সাথে কনভার্ট হবে। লেখা আপনার কম্পিউটারেই থাকে।</p>
+  </div>
+  <button id="bfc-theme" type="button" title="লাইট/ডার্ক">◐</button>
+</header>
+
+<main class="bfc-panes">
+  <section class="pane" data-pane="uni">
+    <div class="bar">
+      <label for="bfc-uni">ইউনিকোড <small>(অভ্র)</small></label>
+      <span class="tools">
+        <button type="button" id="bfc-voice">🎙 ভয়েস</button>
+        <select id="bfc-voiceLang" aria-label="ভয়েসের ভাষা"><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select>
+        <button type="button" data-act="fix">ঠিক করুন</button>
+        <button type="button" data-act="save">.txt</button>
+        <button type="button" data-act="copy" class="primary">কপি</button>
+      </span>
+    </div>
+    <textarea id="bfc-uni" placeholder="ইউনিকোড লেখা এখানে পেস্ট করুন" spellcheck="false"></textarea>
+    <div class="stats"></div>
+  </section>
+
+  <section class="pane" data-pane="bij">
+    <div class="bar">
+      <label for="bfc-bij">বিজয় <small>(SutonnyMJ)</small></label>
+      <span class="tools">
+        <label class="check"><input type="checkbox" id="bfc-raw"> কোড দেখুন</label>
+        <button type="button" data-act="fix">ঠিক করুন</button>
+        <button type="button" data-act="save">.txt</button>
+        <button type="button" data-act="rich" title="Word-এ পেস্ট করলে বাংলা SutonnyMJ আর ইংরেজি ইংরেজিই থাকবে">Word-এর জন্য কপি</button>
+        <button type="button" data-act="copy" class="primary">কপি</button>
+      </span>
+    </div>
+    <textarea id="bfc-bij" placeholder="বিজয়ের লেখা এখানে পেস্ট করুন" spellcheck="false"></textarea>
+    <div class="stats"></div>
+  </section>
+</main>
+
+<div class="actions">
+  <button type="button" id="bfc-clear" class="danger">সব মুছুন</button>
+  <button type="button" id="bfc-undo" hidden>ফিরিয়ে আনুন</button>
+  <span id="bfc-status" role="status"></span>
+</div>
+
+<section class="files" id="bfc-drop">
+  <h2>ফাইল কনভার্ট</h2>
+  <p>Word (.docx) বা .txt ফাইল এখানে টেনে আনুন। Word ফাইলে ফরম্যাটিং ও ইংরেজি লেখা অক্ষত থাকে।</p>
+  <div class="row">
+    <select id="bfc-direction" aria-label="কনভার্টের দিক">
+      <option value="u">বিজয় → ইউনিকোড</option>
+      <option value="b">ইউনিকোড → বিজয়</option>
+    </select>
+    <label class="filebtn">ফাইল বাছুন<input type="file" id="bfc-file" accept=".docx,.txt"></label>
+  </div>
+</section>
+
+</div>
+
+<script src="converter.js"></script>
+<script src="docx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
